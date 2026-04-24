@@ -280,6 +280,54 @@ function Detail({ cap, onClose }) {
   );
 }
 
+// ── Tab: Mapa ─────────────────────────────────────────────────────────────────
+function TabMapa({ sel, onSelect }) {
+  return (
+    <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+      <div style={{ flex: "0 0 275px" }}>
+        <p style={{ fontSize: 11, color: "#9CA3AF", margin: "0 0 4px", textTransform: "uppercase", letterSpacing: "0.6px" }}>
+          Perfil de capacidades RSI
+        </p>
+        <ResponsiveContainer width={275} height={268}>
+          <RadarChart data={RDATA} cx="50%" cy="50%" outerRadius="70%">
+            <PolarGrid stroke="rgba(0,0,0,0.08)" />
+            <PolarAngleAxis dataKey="id" tick={{ fontSize: 9, fill: "#9CA3AF", fontFamily: "'DM Mono',monospace" }} />
+            <Radar name="Meta 70%" dataKey="meta" stroke="#3B8A22" fill="#3B8A22"
+              fillOpacity={0.07} strokeDasharray="4 3" dot={false} />
+            <Radar name="SPAR 2024" dataKey="score" stroke="#D97706" fill="#D97706"
+              fillOpacity={0.32} dot={{ r: 2, fill: "#D97706" }} />
+            <RTip formatter={(v, n) => [v + "%", n === "SPAR 2024" ? "Puntaje 2024" : "Meta mínima"]} />
+          </RadarChart>
+        </ResponsiveContainer>
+        <div style={{ display: "flex", gap: 10, marginTop: 2 }}>
+          {[["#D97706", "SPAR 2024"], ["#3B8A22", "Meta 70%"]].map(([c, l]) => (
+            <span key={l} style={{ fontSize: 10, color: "#6B7280", display: "flex", alignItems: "center", gap: 4 }}>
+              <span style={{ width: 8, height: 8, borderRadius: 2, background: c, display: "inline-block" }} />{l}
+            </span>
+          ))}
+        </div>
+        <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+          {[{ l: "Promedio", v: "54%", c: "#D97706" },
+            { l: "Críticas (<40%)", v: "4", c: "#E24B4A" },
+            { l: "En brecha (40–69%)", v: "5", c: "#D97706" },
+            { l: "Adecuadas (≥70%)", v: "6", c: "#3B8A22" }].map(({ l, v, c }) => (
+            <div key={l} style={{ background: "#F9FAFB", borderRadius: 8, padding: "8px 10px", border: "0.5px solid #E5E7EB" }}>
+              <p style={{ fontSize: 9, color: "#9CA3AF", margin: 0, textTransform: "uppercase", letterSpacing: "0.4px" }}>{l}</p>
+              <p style={{ fontSize: 20, fontWeight: 700, margin: "1px 0 0", color: c, fontFamily: "'DM Serif Display',Georgia,serif" }}>{v}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ flex: 1 }}>
+        <p style={{ fontSize: 11, color: "#9CA3AF", margin: "0 0 4px", textTransform: "uppercase", letterSpacing: "0.6px" }}>
+          Red de interdependencias — clic en un nodo
+        </p>
+        <Network sel={sel} onSelect={onSelect} />
+      </div>
+    </div>
+  );
+}
+
 // ── Tab: Brechas ──────────────────────────────────────────────────────────────
 function TabBrechas({ onSelect }) {
   const LM = 220, BW = 390, BH = 20, GAP = 5;
